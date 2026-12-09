@@ -45,9 +45,8 @@ export default function Home() {
     <MotionConfig reducedMotion="user">
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="salon-header">
-        <div className="topbar"><span>N TRENDS　·　SAVEETHA NAGAR, CHENNAI</span><a href={`tel:${phone}`}>Call <strong>070711 98198</strong></a></div>
         <nav className="salon-nav" aria-label="Main navigation">
-          <a className="brand" href="#home" aria-label="N Trends home"><span className="brand-logo"><Image src="/images/ntrends-wordmark.webp" alt="" width={112} height={56} /></span><span className="brand-copy"><strong>N TRENDS</strong><small>UNISEX HAIR · SKIN · STYLE</small></span></a>
+          <a className="brand" href="#home" aria-label="N Trends home"><span className="brand-logo"><Image src="/images/ntrends-wordmark.webp" alt="" width={112} height={56} /></span></a>
           <button className="menu-toggle" type="button" onClick={() => setMenuOpen((open) => !open)} aria-controls="site-navigation" aria-expanded={menuOpen} aria-label={menuOpen ? "Close navigation" : "Open navigation"}>{menuOpen ? <X size={21} /> : <Menu size={21} />}</button>
           <AnimatePresence>
             {(menuOpen || false) && <motion.div id="site-navigation" className="nav-links" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.22 }}>
