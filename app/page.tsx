@@ -51,18 +51,15 @@ export default function Home() {
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setMenuOpen(false);
     };
-    const closeOnDesktop = (event: MediaQueryListEvent) => {
-      if (event.matches) setMenuOpen(false);
-    };
-    const desktop = window.matchMedia("(min-width: 721px)");
+    const closeOnResize = () => setMenuOpen(false);
 
     document.addEventListener("pointerdown", closeOnOutsideTap);
     document.addEventListener("keydown", closeOnEscape);
-    desktop.addEventListener("change", closeOnDesktop);
+    window.addEventListener("resize", closeOnResize);
     return () => {
       document.removeEventListener("pointerdown", closeOnOutsideTap);
       document.removeEventListener("keydown", closeOnEscape);
-      desktop.removeEventListener("change", closeOnDesktop);
+      window.removeEventListener("resize", closeOnResize);
     };
   }, [menuOpen]);
 

@@ -39,9 +39,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  var handleBreakpointChange = function () {
-    if (!mobile.matches) setMenuOpen(false);
-  };
-  if (mobile.addEventListener) mobile.addEventListener('change', handleBreakpointChange);
-  else mobile.addListener(handleBreakpointChange);
+  window.addEventListener('resize', function () {
+    setMenuOpen(false);
+  });
 });
