@@ -42,4 +42,12 @@ document.addEventListener('DOMContentLoaded', function () {
   window.addEventListener('resize', function () {
     setMenuOpen(false);
   });
+
+  window.addEventListener('blur', function () {
+    setMenuOpen(false);
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') setMenuOpen(false);
+  });
 });
