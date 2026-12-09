@@ -59,10 +59,10 @@ export default function Home() {
       <main id="main">
         <section className="hero" id="home" aria-labelledby="hero-title">
           <Reveal className="hero-copy">
-            <p className="eyebrow">A SALON FOR EVERY STYLE</p>
+            <p className="eyebrow">HAIR · SKIN · GROOMING IN SAVEETHA NAGAR</p>
             <h1 id="hero-title">Your style,<br /><em>your way.</em></h1>
-            <p className="hero-description">Professional cuts, colour, grooming and beauty care for women, men and kids—right here in Saveetha Nagar.</p>
-            <div className="hero-actions"><motion.a whileTap={{ scale: .97 }} className="button button-primary" href={whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} />Check prices &amp; availability</motion.a><a className="text-link" href="#services">Browse services <ArrowDown size={15} /></a></div>
+            <p className="hero-description">Haircuts, colour, grooming and beauty care for women, men and kids in Saveetha Nagar.</p>
+            <div className="hero-actions"><motion.a whileTap={{ scale: .97 }} className="button button-primary" href={whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} />Ask about prices on WhatsApp</motion.a><a className="text-link" href="#services">Browse services <ArrowDown size={15} /></a></div>
             <a className="rating" href={reviewsUrl} target="_blank" rel="noopener noreferrer" aria-label="4.9 Google rating · 1,343 reviews. Read Google reviews"><span className="stars" aria-hidden="true">★★★★★</span><strong>4.9</strong><span>Google rating · 1,343 reviews</span><ArrowUpRight size={14} /></a>
           </Reveal>
           <motion.figure className="hero-image" initial={{ opacity: 0, scale: .985 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .7, ease: "easeOut" }}>
@@ -73,7 +73,7 @@ export default function Home() {
         </section>
 
         <section className="section-pad" id="services" aria-labelledby="services-title">
-          <Reveal className="section-head"><div><p className="eyebrow">SERVICES AT N TRENDS</p><h2 id="services-title">Hair, skin &amp; grooming<br /><em>for every occasion.</em></h2></div><p className="section-intro">Find your service, then message us for its current price and an appointment time that works for you.</p></Reveal>
+          <Reveal className="section-head"><div><p className="eyebrow">SERVICES AT N TRENDS</p><h2 id="services-title">Hair, skin &amp; grooming<br /><em>for every occasion.</em></h2></div><p className="section-intro">Choose a service, then message us for its current price and available appointment times.</p></Reveal>
           <div className="service-grid">{serviceCards.map((service, index) => <Reveal key={service.number} delay={index * .07}><article className={`service-card transition-colors duration-300 hover:bg-white${service.accent ? " accent" : ""}`}><span className="service-number">{service.number}<i>/</i>{service.category}</span><h3>{service.title}</h3><p>{service.description}</p><span className="service-detail">{service.detail}</span><a className="card-link" href={serviceWhatsApp(service.category)} target="_blank" rel="noopener noreferrer">Ask about {service.category.toLowerCase()} <ArrowUpRight size={15} /></a></article></Reveal>)}</div>
           <details className="full-menu"><summary><span>See specialist hair and scalp treatments</span><span aria-hidden="true">＋</span></summary><div className="full-menu-content"><div><h4>Hair and scalp care</h4><p>Anti-dandruff treatment · Express conditioning hair spa · Moroccanoil treatment · Hydrating treatment for dry hair · Repair treatment for damaged hair · Smoothing treatment for frizzy hair · Scalp treatment for oily or dry scalp · Weightless hydration for fine hair</p></div><div><h4>Head massage</h4><p>Almond Indulgence · Menthol Chiller · Olive Bliss · Pure Coconut Nourisher</p></div></div></details>
         </section>
@@ -85,7 +85,7 @@ export default function Home() {
 
         <section className="reviews section-pad" id="reviews" aria-labelledby="reviews-title">
           <Reveal><p className="eyebrow">WORD OF MOUTH, WELL EARNED</p><h2 id="reviews-title">What guests<br /><em>say about us.</em></h2><a className="button button-light" href={reviewsUrl} target="_blank" rel="noopener noreferrer">Read Google reviews <ArrowUpRight size={16} /></a></Reveal>
-          <Reveal delay={.1}><div className="review-score"><strong>4.9</strong><span className="stars" aria-label="5 stars">★★★★★</span><span>1,343 Google reviews</span></div><div className="review-quotes">{quotes.map((quote) => <blockquote key={quote}><span className="stars" aria-hidden="true">★★★★★</span><p>“{quote}”</p><cite>GOOGLE REVIEW</cite></blockquote>)}</div></Reveal>
+          <Reveal delay={.1}><div className="review-score"><strong>4.9</strong><span className="stars" aria-label="4.9 out of 5 stars">★★★★★</span><span>1,343 Google reviews</span></div><div className="review-quotes">{quotes.map((quote) => <blockquote key={quote}><span className="stars" aria-hidden="true">★★★★★</span><p>“{quote}”</p><cite>GOOGLE REVIEW</cite></blockquote>)}</div></Reveal>
         </section>
 
         <section className="visit section-pad" id="visit" aria-labelledby="visit-title">
