@@ -7,9 +7,11 @@ import { ArrowDown, ArrowUpRight, Menu, MessageCircle, Phone, X } from "lucide-r
 
 const phone = "+917071198198";
 const whatsapp = `https://wa.me/917071198198?text=${encodeURIComponent("Hi N Trends! I’d like to visit. Could you share current service prices and available appointment times?")}`;
+const bookingServices = ["Haircut & Beard", "Hair Spa / Color", "Facial & Grooming", "Bridal / Event", "Student Combo"];
+const whatsappForService = (service: string) => `https://wa.me/917071198198?text=${encodeURIComponent(`Hi N Trends, I’d like to check prices and availability for ${service} at Saveetha.`)}`;
 const reviewsUrl = "https://www.google.com/search?q=N+Trends+Unisex+Hair+%26+Style+Salon+Saveetha+Nagar+reviews";
 const directionsUrl = "https://www.google.com/maps/search/?api=1&query=N+Trends+Unisex+Hair+%26+Style+Salon%2C+Saveetha+Nagar%2C+Chennai";
-const serviceWhatsApp = (category: string) => `https://wa.me/917071198198?text=${encodeURIComponent(`Hi N Trends! I’m interested in your ${category.toLowerCase()} services. Could you share the current prices and available appointment times?` )}`;
+const serviceWhatsApp = (category: string) => whatsappForService(category.toLowerCase());
 
 const serviceCards = [
   { number: "01", category: "HAIR & GROOMING", title: <>Made to suit<br />your everyday.</>, description: "Haircuts and styling, shampoo and conditioning, colour, balayage, extensions, beard styling and trims, shaving and head shave.", detail: "Women’s · Men’s · Kids’ cuts" },
@@ -31,7 +33,7 @@ const quotes = [
 
 function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   return (
-    <motion.div className={className} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.16 }} transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}>
+    <motion.div className={className} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.16 }} transition={{ duration: 0.42, delay, ease: [0.22, 1, 0.36, 1] }}>
       {children}
     </motion.div>
   );
@@ -39,8 +41,10 @@ function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; 
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [selectedService, setSelectedService] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
   const closeMenu = () => setMenuOpen(false);
+  const bookingHref = selectedService ? whatsappForService(selectedService) : whatsapp;
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -99,9 +103,14 @@ export default function Home() {
           <Reveal className="hero-copy">
             <p className="eyebrow">HAIR · SKIN · GROOMING IN SAVEETHA NAGAR</p>
             <h1 id="hero-title">Your style,<br /><em>your way.</em></h1>
-            <p className="hero-description">Haircuts, colour, grooming and beauty care for women, men and kids in Saveetha Nagar.</p>
-            <div className="hero-actions"><motion.a whileTap={{ scale: .97 }} className="button button-primary" href={whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} />Ask about prices on WhatsApp</motion.a><a className="text-link" href="#services">Browse services <ArrowDown size={15} /></a></div>
+            <p className="hero-description">Clean cuts, grooming, skin and hair care in Saveetha Nagar. Check services and timings, then ask about a slot on WhatsApp.</p>
+            <div className="service-picker" role="group" aria-label="Choose a service to ask about">
+              <span className="service-picker-label">WHAT ARE YOU LOOKING FOR?</span>
+              <div className="service-picker-options">{bookingServices.map((service) => <button key={service} type="button" className="service-chip" aria-pressed={selectedService === service} onClick={() => setSelectedService((current) => current === service ? null : service)}>{service}</button>)}</div>
+            </div>
+            <div className="hero-actions"><motion.a whileTap={{ scale: .98 }} className="button button-primary" href={bookingHref} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} />{selectedService ? "Check price & slot" : "Ask about prices on WhatsApp"}</motion.a><a className="text-link" href="#services">Browse services <ArrowDown size={15} /></a></div>
             <a className="rating" href={reviewsUrl} target="_blank" rel="noopener noreferrer" aria-label="4.9 Google rating · 1,343 reviews. Read Google reviews"><span className="stars" aria-hidden="true">★★★★★</span><strong>4.9</strong><span>Google rating · 1,343 reviews</span><ArrowUpRight size={14} /></a>
+            <div className="hero-facts"><span>Saveetha campus · Siruvani hostel area</span><span>Listing shows closing time · 9 PM</span></div>
           </Reveal>
           <motion.figure className="hero-image" initial={{ opacity: 0, scale: .985 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .7, ease: "easeOut" }}>
             <Image src="/images/salon-interior.webp" alt="Inside the N Trends unisex salon in Saveetha Nagar" fill sizes="(max-width: 720px) 100vw, 50vw" priority />
@@ -110,15 +119,19 @@ export default function Home() {
           <div className="side-label" aria-hidden="true">HAIR · SKIN · STYLE</div>
         </section>
 
+        <nav className="quick-jumps" aria-label="Jump to a section">
+          <a href="#services">Services</a><a href="#student-combos">Student combos</a><a href="#photos">Photos</a><a href="#reviews">Reviews</a><a href="#visit">Location</a>
+        </nav>
+
         <section className="section-pad" id="services" aria-labelledby="services-title">
           <Reveal className="section-head"><div><p className="eyebrow">SERVICES AT N TRENDS</p><h2 id="services-title">Hair, skin &amp; grooming<br /><em>for every occasion.</em></h2></div><p className="section-intro">Choose a service, then message us for its current price and available appointment times.</p></Reveal>
-          <div className="service-grid">{serviceCards.map((service, index) => <Reveal key={service.number} delay={index * .07}><article className={`service-card transition-colors duration-300 hover:bg-white${service.accent ? " accent" : ""}`}><span className="service-number">{service.number}<i>/</i>{service.category}</span><h3>{service.title}</h3><p>{service.description}</p><span className="service-detail">{service.detail}</span>{service.number === "01" && <div className="menu-preview"><span className="menu-preview-label">MENU PREVIEW</span><div><strong>Student combos</strong><span>Price list coming soon</span></div></div>}<a className="card-link" href={serviceWhatsApp(service.category)} target="_blank" rel="noopener noreferrer">Ask about {service.category.toLowerCase()} <ArrowUpRight size={15} /></a></article></Reveal>)}</div>
+          <div className="service-grid">{serviceCards.map((service, index) => <Reveal key={service.number} delay={index * .07}><article className={`service-card transition-colors duration-300 hover:bg-white${service.accent ? " accent" : ""}`}><span className="service-number">{service.number}<i>/</i>{service.category}</span><h3>{service.title}</h3><p>{service.description}</p><span className="service-detail">{service.detail}</span>{service.number === "01" && <div className="menu-preview" id="student-combos"><span className="menu-preview-label">MENU PREVIEW</span><div><strong>Student combos</strong><span>Price list coming soon</span></div></div>}<a className="card-link" href={serviceWhatsApp(service.category)} target="_blank" rel="noopener noreferrer">Check price &amp; slot <ArrowUpRight size={15} /></a></article></Reveal>)}</div>
           <details className="full-menu"><summary><span>See specialist hair and scalp treatments</span><span aria-hidden="true">＋</span></summary><div className="full-menu-content"><div><h4>Hair and scalp care</h4><p>Anti-dandruff treatment · Express conditioning hair spa · Moroccanoil treatment · Hydrating treatment for dry hair · Repair treatment for damaged hair · Smoothing treatment for frizzy hair · Scalp treatment for oily or dry scalp · Weightless hydration for fine hair</p></div><div><h4>Head massage</h4><p>Almond Indulgence · Menthol Chiller · Olive Bliss · Pure Coconut Nourisher</p></div></div></details>
         </section>
 
         <section className="salon section-pad" id="salon" aria-labelledby="salon-title">
           <Reveal className="salon-copy"><p className="eyebrow">INSIDE THE SALON</p><h2 id="salon-title">A look inside<br /><em>N Trends.</em></h2><p>A few photos from the Saveetha Nagar salon, so you know the place before you visit.</p><a className="text-link" href="#visit">Plan your visit <ArrowDown size={15} /></a></Reveal>
-          <div className="gallery" aria-label="Photos of N Trends salon">{salonPhotos.map((photo) => <figure key={photo.src} className={photo.main ? "gallery-main" : ""}><Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 720px) 50vw, 30vw" /><figcaption>{photo.caption}</figcaption></figure>)}</div>
+          <div className="gallery" id="photos" aria-label="Photos of N Trends salon">{salonPhotos.map((photo) => <figure key={photo.src} className={photo.main ? "gallery-main" : ""}><Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 720px) 50vw, 30vw" /><figcaption>{photo.caption}</figcaption></figure>)}</div>
         </section>
 
         <section className="reviews section-pad" id="reviews" aria-labelledby="reviews-title">
@@ -133,8 +146,8 @@ export default function Home() {
       </main>
 
       <footer className="salon-footer"><a className="brand" href="#home" aria-label="N Trends home"><span className="brand-logo"><Image src="/images/ntrends-wordmark.webp" alt="" width={96} height={48} /></span><span className="brand-copy"><strong>N TRENDS</strong><small>UNISEX HAIR · SKIN · STYLE</small></span></a><p>Good hair days start here.</p><a className="phone" href={`tel:${phone}`}>070711 98198</a><span className="copyright">© N Trends · Chennai</span></footer>
-      <motion.a className="whatsapp-float" href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Chat with N Trends on WhatsApp" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .7, duration: .35 }}><MessageCircle size={20} /><span>Chat on WhatsApp</span><ArrowUpRight size={14} /></motion.a>
-      <div className="mobile-actions" aria-label="Quick actions"><a href={`tel:${phone}`}><Phone size={17} />Call salon</a><a href={whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={18} />WhatsApp us</a></div>
+      <motion.a className="whatsapp-float" href={bookingHref} target="_blank" rel="noopener noreferrer" aria-label="Chat with N Trends on WhatsApp" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .7, duration: .35 }}><MessageCircle size={20} /><span>{selectedService ? "Check price & slot" : "Chat on WhatsApp"}</span><ArrowUpRight size={14} /></motion.a>
+      <div className="mobile-actions" aria-label="Quick actions"><a href={`tel:${phone}`}><Phone size={17} />Call salon</a><a href={bookingHref} target="_blank" rel="noopener noreferrer"><MessageCircle size={18} />WhatsApp booking</a></div>
     </MotionConfig>
   );
 }
