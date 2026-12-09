@@ -1,89 +1,182 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171512">
-  <meta name="description" content="N Trends is a highly rated unisex hair and style salon in Saveetha Nagar, Chennai. Hair, skin and beauty services for every style.">
-  <title>N Trends — Unisex Hair &amp; Style Salon | Chennai</title>
+  <meta name="theme-color" content="#f7f5f0">
+  <meta name="description" content="N Trends is a unisex hair and style salon in Saveetha Nagar, Chennai. Explore hair, skin, grooming and occasion services, read guest reviews, and get directions.">
+  <title>N Trends | Unisex Hair &amp; Style Salon in Chennai</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/bootstrap.min.css">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/ntrends.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HairSalon",
+    "name": "N Trends - Unisex Hair & Style Salon",
+    "telephone": "+91 70711 98198",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Siruvani MBBS Womens Hostel, Saveetha Nagar, Saveetha University, Thandalam - Perambakkam - Thakkolam Road",
+      "addressLocality": "Chennai",
+      "addressRegion": "Tamil Nadu",
+      "postalCode": "602105",
+      "addressCountry": "IN"
+    }
+  }
+  </script>
 </head>
 <body class="nt-site">
+  <a class="nt-skip-link" href="#main">Skip to content</a>
   <header class="nt-header">
-    <div class="nt-topline"><span>CHENNAI · SAVEETHA NAGAR</span><a href="tel:+917071198198">Appointments &amp; enquiries <strong>070711 98198</strong></a></div>
+    <div class="nt-topbar">
+      <span>UNISEX HAIR &amp; STYLE SALON <i></i> SAVEETHA NAGAR, CHENNAI</span>
+      <a href="tel:+917071198198">Call <strong>070711 98198</strong></a>
+    </div>
     <nav class="nt-nav" aria-label="Main navigation">
-      <a class="nt-brand" href="#home" aria-label="N Trends home"><span class="nt-logo-crop"><img src="images/brand-sign.webp" alt=""></span><span class="nt-brand-tagline">UNISEX HAIR<small>&amp; STYLE SALON</small></span></a>
-      <button class="nt-menu" type="button" aria-label="Open navigation" aria-expanded="false"><i class="fa fa-bars"></i></button>
-      <div class="nt-links"><a href="#services">Services</a><a href="#story">Our salon</a><a href="#reviews">Reviews</a><a href="#visit">Find us</a><a class="nt-nav-cta" href="tel:+917071198198">Call to book <span>↗</span></a></div>
+      <a class="nt-brand" href="#home" aria-label="N Trends home">
+        <span class="nt-logo-crop"><img src="images/brand-sign.webp" alt=""></span>
+        <span class="nt-brand-tagline">UNISEX SALON<small>HAIR · SKIN · STYLE</small></span>
+      </a>
+      <button class="nt-menu" type="button" aria-controls="nt-navigation" aria-expanded="false" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nt-links" id="nt-navigation">
+        <a href="#services">Services</a>
+        <a href="#salon">The salon</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#visit">Find us</a>
+        <a class="nt-nav-call" href="tel:+917071198198">Call to book <span aria-hidden="true">↗</span></a>
+      </div>
     </nav>
   </header>
 
-  <main>
-    <section class="nt-hero" id="home">
-      <div class="nt-hero-photo" role="img" aria-label="A calm, contemporary salon interior"></div>
-      <div class="nt-hero-shade"></div>
-      <div class="nt-hero-content">
-        <div class="nt-eyebrow"><span></span> YOUR STYLE, YOUR WAY</div>
-        <h1>Good hair days<br>start <em>here.</em></h1>
-        <p>Thoughtful cuts, beautiful colour and feel-good care for every kind of style. Come as you are; leave feeling like you.</p>
-        <div class="nt-hero-actions"><a class="nt-button nt-button-gold" href="tel:+917071198198">Call to book <span>↗</span></a><a class="nt-text-link" href="#services">Explore our services <span>↓</span></a></div>
-        <div class="nt-rating"><span class="nt-stars">★★★★★</span><strong>4.9</strong><span>Google rating · 1,343 reviews</span></div>
+  <main id="main">
+    <section class="nt-hero" id="home" aria-labelledby="hero-title">
+      <div class="nt-hero-copy">
+        <p class="nt-kicker"><span></span> A SALON FOR EVERY STYLE</p>
+        <h1 id="hero-title">Your style,<br>in <em>good hands.</em></h1>
+        <p class="nt-hero-description">Haircuts, colour, grooming, skin care and occasion-ready beauty for women, men and kids in Saveetha Nagar.</p>
+        <div class="nt-hero-actions">
+          <a class="nt-button nt-button-primary" href="tel:+917071198198">Call to book <span aria-hidden="true">↗</span></a>
+          <a class="nt-link-arrow" href="#services">Explore services <span aria-hidden="true">↓</span></a>
+        </div>
+        <a class="nt-rating" href="https://www.google.com/search?q=N+Trends+Unisex+Hair+%26+Style+Salon+Saveetha+Nagar+reviews" target="_blank" rel="noopener noreferrer" aria-label="See N Trends Google rating and reviews">
+          <span class="nt-stars" aria-hidden="true">★★★★★</span><strong>4.9</strong><span>Google rating · 1,343 reviews</span><span class="nt-rating-arrow" aria-hidden="true">↗</span>
+        </a>
       </div>
-      <div class="nt-hero-note"><span>01 — 03</span><span>HAIR · SKIN · STYLE</span></div>
+      <figure class="nt-hero-image">
+        <img src="images/salon-interior.webp" alt="Inside the N Trends unisex salon in Saveetha Nagar" fetchpriority="high">
+        <figcaption><span>THE N TRENDS SALON</span><span>01 / SAVEETHA NAGAR</span></figcaption>
+      </figure>
+      <div class="nt-hero-side-label" aria-hidden="true">HAIR · SKIN · STYLE</div>
     </section>
 
-    <section class="nt-intro" id="story">
-      <div class="nt-intro-label">A SALON FOR EVERYONE</div>
-      <div><h2>Feel good in<br><em>your own style.</em></h2><p>At N Trends, great service starts with listening. Our friendly team brings professional hair and beauty care together in a welcoming space, with a look that feels like you.</p><a class="nt-line-link" href="#visit">Come say hello <span>↗</span></a></div>
-      <div class="nt-intro-stat"><strong>4.9<span>★</span></strong><span>LOVED BY OUR COMMUNITY</span><small>More than 1,300 Google reviews</small></div>
-    </section>
-
-    <section class="nt-gallery" aria-label="Inside N Trends salon">
-      <div class="nt-gallery-head"><div class="nt-eyebrow nt-dark-eyebrow">A LOOK INSIDE</div><h2>Your place for<br><em>some me time.</em></h2><p>A welcoming salon, a skilled team, and a little space to feel your best.</p></div>
-      <div class="nt-gallery-grid">
-        <figure class="nt-gallery-large"><img src="images/salon-reception.webp" alt="Reception desk at N Trends Unisex Salon"><figcaption>WELCOME TO N TRENDS</figcaption></figure>
-        <figure><img src="images/salon-floor.jpg" alt="Styling stations inside the N Trends salon"><figcaption>THE STYLING FLOOR</figcaption></figure>
-        <figure><img src="images/salon-sign.jpg" alt="N Trends salon sign"><figcaption>OUR SIGNATURE</figcaption></figure>
-        <figure><img src="images/salon-exterior.jpg" alt="Entrance to N Trends salon in Chennai"><figcaption>FIND US IN SAVEETHA NAGAR</figcaption></figure>
+    <section class="nt-services nt-section" id="services" aria-labelledby="services-title">
+      <div class="nt-section-heading">
+        <div>
+          <p class="nt-kicker nt-kicker-dark"><span></span> SERVICES AT N TRENDS</p>
+          <h2 id="services-title">Hair, skin &amp; grooming<br><em>for every occasion.</em></h2>
+        </div>
+        <p class="nt-section-intro">Come in for a quick tidy-up or take time for a more complete look. Call us to check availability and current prices.</p>
       </div>
-    </section>
-
-    <section class="nt-services" id="services">
-      <div class="nt-section-head"><div><div class="nt-eyebrow nt-dark-eyebrow">THE N TRENDS EXPERIENCE</div><h2>Care for your<br><em>kind of beautiful.</em></h2></div><p>From a quick refresh to a full occasion look, our team is here to help you feel your best.</p></div>
       <div class="nt-service-grid">
-        <article class="nt-service-card nt-service-hair"><span class="nt-card-no">01 / HAIR</span><div><h3>Hair, with<br>your name on it.</h3><p>Haircuts · Styling · Colour · Balayage · Extensions · Treatments</p></div><a href="tel:+917071198198" aria-label="Call to enquire about hair services">↗</a></article>
-        <article class="nt-service-card nt-service-skin"><span class="nt-card-no">02 / SKIN</span><div><h3>A little time<br>for yourself.</h3><p>Facials · Skin care · Threading · Waxing · Tanning</p></div><a href="tel:+917071198198" aria-label="Call to enquire about skin services">↗</a></article>
-        <article class="nt-service-card nt-service-care"><span class="nt-card-no">03 / CARE</span><div><h3>Details that<br>make the day.</h3><p>Manicure · Pedicure · Bridal · Make-up · Head massage</p></div><a href="tel:+917071198198" aria-label="Call to enquire about beauty services">↗</a></article>
+        <article class="nt-service-card">
+          <span class="nt-service-number">01 <i>/</i> HAIR &amp; GROOMING</span>
+          <h3>Made to suit<br>your everyday.</h3>
+          <p>Haircuts and styling, shampoo and conditioning, colour, balayage, extensions, beard styling and trims, shaving and head shave.</p>
+          <span class="nt-service-detail">Women’s · Men’s · Kids’ cuts</span>
+          <a class="nt-card-link" href="tel:+917071198198" aria-label="Call about hair and grooming services">Ask about hair services <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="nt-service-card nt-service-card-accent">
+          <span class="nt-service-number">02 <i>/</i> SKIN &amp; BEAUTY</span>
+          <h3>A moment<br>that’s just yours.</h3>
+          <p>Facials and skin care, eyebrow threading and beautification, body waxing, tanning, massage and make-up.</p>
+          <span class="nt-service-detail">Everyday care · Occasion looks</span>
+          <a class="nt-card-link" href="tel:+917071198198" aria-label="Call about skin and beauty services">Ask about beauty services <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="nt-service-card">
+          <span class="nt-service-number">03 <i>/</i> NAILS &amp; OCCASIONS</span>
+          <h3>For the plans<br>you’re looking forward to.</h3>
+          <p>Manicure, pedicure, bridal services, hairstyling, spa services and kids’ cuts.</p>
+          <span class="nt-service-detail">Get ready for your moment</span>
+          <a class="nt-card-link" href="tel:+917071198198" aria-label="Call about nail and occasion services">Ask about occasion services <span aria-hidden="true">↗</span></a>
+        </article>
       </div>
-      <p class="nt-service-footnote">Also available: beard styling and trims, men’s and women’s hair services, kids’ cuts, conditioning and Moroccan Oil treatments. Ask us about the full service menu and current pricing.</p>
+      <details class="nt-full-menu">
+        <summary><span>See specialist hair and scalp treatments</span><span class="nt-details-icon" aria-hidden="true">+</span></summary>
+        <div class="nt-full-menu-content">
+          <div><h4>Hair and scalp care</h4><p>Anti-dandruff treatment · Express conditioning hair spa · Moroccanoil treatment · Hydrating treatment for dry hair · Repair treatment for damaged hair · Smoothing treatment for frizzy hair · Scalp treatment for oily or dry scalp · Weightless hydration for fine hair</p></div>
+          <div><h4>Head massage</h4><p>Almond Indulgence · Menthol Chiller · Olive Bliss · Pure Coconut Nourisher</p></div>
+        </div>
+      </details>
     </section>
 
-    <section class="nt-quote-band"><div class="nt-quote-mark">“</div><blockquote>It was a nice experience, with friendly staff and service.</blockquote><div class="nt-quote-source"><span class="nt-stars">★★★★★</span><span>GUEST REVIEW · GOOGLE</span></div></section>
-
-    <section class="nt-reviews" id="reviews">
-      <div class="nt-reviews-copy"><div class="nt-eyebrow nt-dark-eyebrow">KIND WORDS, REAL PEOPLE</div><h2>Good things<br><em>get around.</em></h2><p>Our guests make N Trends what it is. We’re grateful for every visit, every kind word, and every new look we get to create.</p><a class="nt-button nt-button-dark" href="https://www.google.com/search?q=N+Trends+Unisex+Hair+%26+Style+Salon+Chennai+reviews" target="_blank" rel="noopener">Read Google reviews <span>↗</span></a></div>
-      <div class="nt-review-list">
-        <article><div class="nt-stars">★★★★★</div><blockquote>“Ayaan’s service is good and his patience and interaction is very good.”</blockquote><span>GOOGLE REVIEW</span></article>
-        <article><div class="nt-stars">★★★★★</div><blockquote>“Good work and less price. Thanks Raja bro!”</blockquote><span>GOOGLE REVIEW</span></article>
-        <article><div class="nt-stars">★★★★★</div><blockquote>“It was a nice experience and friendly staff and service.”</blockquote><span>GOOGLE REVIEW</span></article>
-        <div class="nt-review-total"><strong>4.9 <span>★</span></strong><span>BASED ON 1,343 GOOGLE REVIEWS</span></div>
+    <section class="nt-salon nt-section" id="salon" aria-labelledby="salon-title">
+      <div class="nt-salon-copy">
+        <p class="nt-kicker nt-kicker-dark"><span></span> INSIDE THE SALON</p>
+        <h2 id="salon-title">A look inside<br><em>N Trends.</em></h2>
+        <p>A few photos from the Saveetha Nagar salon, so you know the place before you visit.</p>
+        <a class="nt-link-arrow nt-link-dark" href="#visit">Plan your visit <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="nt-gallery" aria-label="Photos of N Trends salon">
+        <figure class="nt-gallery-main"><img src="images/salon-reception.webp" alt="Reception at N Trends Unisex Salon" loading="lazy"><figcaption>WELCOME TO N TRENDS</figcaption></figure>
+        <figure><img src="images/salon-floor.jpg" alt="Styling stations inside the salon" loading="lazy"><figcaption>THE STYLING FLOOR</figcaption></figure>
+        <figure><img src="images/salon-sign.jpg" alt="N Trends salon sign" loading="lazy"><figcaption>OUR SIGNATURE</figcaption></figure>
       </div>
     </section>
 
-    <section class="nt-visit" id="visit">
-      <div class="nt-visit-info"><div class="nt-eyebrow">COME ON IN</div><h2>Your next good<br>hair day is <em>close.</em></h2><p>Find us at Saveetha Nagar, just off the Thandalam–Perambakkam–Thakkolam Road.</p><div class="nt-address"><span>FIND THE SALON</span><p>Siruvani MBBS Womens Hostel, Saveetha Nagar,<br>Saveetha University, Thandalam – Perambakkam – Thakkolam Rd,<br>Chennai, Tamil Nadu 602105</p></div><div class="nt-visit-actions"><a class="nt-button nt-button-gold" href="tel:+917071198198">Call 070711 98198 <span>↗</span></a><a class="nt-text-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=N+Trends+Unisex+Hair+%26+Style+Salon+Saveetha+Nagar+Chennai">Get directions <span>↗</span></a></div><small class="nt-hours"><i class="nt-open-dot"></i> Open today · Closes 9 PM</small></div>
-      <a class="nt-map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=N+Trends+Unisex+Hair+%26+Style+Salon+Saveetha+Nagar+Chennai" aria-label="Open N Trends location in Google Maps"><div class="nt-map-card"><span class="nt-map-pin">N</span><strong>N TRENDS</strong><small>UNISEX HAIR &amp; STYLE SALON</small><span class="nt-map-link">OPEN IN MAPS ↗</span></div><span class="nt-map-caption">SAVEETHA NAGAR · CHENNAI</span></a>
+    <section class="nt-reviews nt-section" id="reviews" aria-labelledby="reviews-title">
+      <div class="nt-reviews-heading">
+        <p class="nt-kicker"><span></span> WORD OF MOUTH, WELL EARNED</p>
+        <h2 id="reviews-title">What guests<br><em>say about us.</em></h2>
+        <a class="nt-button nt-button-light" href="https://www.google.com/search?q=N+Trends+Unisex+Hair+%26+Style+Salon+Saveetha+Nagar+reviews" target="_blank" rel="noopener noreferrer">Read Google reviews <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="nt-review-content">
+        <div class="nt-review-score"><strong>4.9</strong><span class="nt-stars" aria-label="5 stars">★★★★★</span><span>1,343 Google reviews</span></div>
+        <div class="nt-review-quotes">
+          <blockquote><span class="nt-stars" aria-hidden="true">★★★★★</span><p>“It was a nice experience and friendly staff and service.”</p><cite>GOOGLE REVIEW</cite></blockquote>
+          <blockquote><span class="nt-stars" aria-hidden="true">★★★★★</span><p>“Ayaan’s service is good and his patience and interaction is very good.”</p><cite>GOOGLE REVIEW</cite></blockquote>
+          <blockquote><span class="nt-stars" aria-hidden="true">★★★★★</span><p>“Good work and less price. Thanks Raja bro!”</p><cite>GOOGLE REVIEW</cite></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="nt-visit nt-section" id="visit" aria-labelledby="visit-title">
+      <div class="nt-visit-copy">
+        <p class="nt-kicker nt-kicker-dark"><span></span> FIND YOUR WAY HERE</p>
+        <h2 id="visit-title">See you<br><em>at the salon.</em></h2>
+        <div class="nt-visit-detail">
+          <span class="nt-detail-label">ADDRESS</span>
+          <p>Siruvani MBBS Womens Hostel, Saveetha Nagar, Saveetha University, Thandalam – Perambakkam – Thakkolam Road, Chennai, Tamil Nadu 602105</p>
+        </div>
+        <div class="nt-visit-detail nt-visit-detail-inline">
+          <div><span class="nt-detail-label">CALL</span><a href="tel:+917071198198">070711 98198</a></div>
+          <div><span class="nt-detail-label">HOURS</span><p>Listing shows closing at 9 PM. Call to confirm today’s hours.</p></div>
+        </div>
+        <div class="nt-visit-actions">
+          <a class="nt-button nt-button-primary" href="tel:+917071198198">Call the salon <span aria-hidden="true">↗</span></a>
+          <a class="nt-link-arrow nt-link-dark" href="https://www.google.com/maps/search/?api=1&amp;query=N+Trends+Unisex+Hair+%26+Style+Salon%2C+Saveetha+Nagar%2C+Chennai" target="_blank" rel="noopener noreferrer">Open directions <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="nt-map-wrap">
+        <iframe title="Map showing the N Trends salon area in Saveetha Nagar, Chennai" src="https://www.google.com/maps?q=N%20Trends%20Unisex%20Hair%20%26%20Style%20Salon%2C%20Siruvani%20MBBS%20Womens%20Hostel%2C%20Saveetha%20Nagar%2C%20Chennai%20602105&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <p class="nt-map-caption">SAVEETHA NAGAR · CHENNAI</p>
+      </div>
     </section>
   </main>
 
-  <footer class="nt-footer"><a class="nt-brand" href="#home" aria-label="N Trends home"><span class="nt-logo-crop"><img src="images/brand-sign.webp" alt=""></span><span class="nt-brand-tagline">UNISEX HAIR<small>&amp; STYLE SALON</small></span></a><p>Good hair days start here.</p><a href="tel:+917071198198">070711 98198</a><span class="nt-copyright">© N Trends · Chennai</span></footer>
+  <footer class="nt-footer">
+    <a class="nt-brand" href="#home" aria-label="N Trends home"><span class="nt-logo-crop"><img src="images/brand-sign.webp" alt=""></span><span class="nt-brand-tagline">UNISEX SALON<small>HAIR · SKIN · STYLE</small></span></a>
+    <p>Good hair days start here.</p>
+    <a class="nt-footer-phone" href="tel:+917071198198">070711 98198</a>
+    <span class="nt-copyright">© N Trends · Chennai</span>
+  </footer>
+  <div class="nt-mobile-actions" aria-label="Quick actions">
+    <a href="tel:+917071198198"><span aria-hidden="true">☎</span> Call salon</a>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=N+Trends+Unisex+Hair+%26+Style+Salon%2C+Saveetha+Nagar%2C+Chennai" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span> Directions</a>
+  </div>
   <script src="js/site.js"></script>
 </body>
 </html>
