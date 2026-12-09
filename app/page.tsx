@@ -6,10 +6,10 @@ import { motion, MotionConfig } from "motion/react";
 import { ArrowDown, ArrowUpRight, Menu, MessageCircle, Phone, X } from "lucide-react";
 
 const phone = "+917071198198";
-const whatsapp = `https://wa.me/917071198198?text=${encodeURIComponent("Hi N Trends! I'd like to know more about your services and check appointment availability. Could you please help me?")}`;
+const whatsapp = `https://wa.me/917071198198?text=${encodeURIComponent("Hi N Trends! I’d like to visit. Could you share current service prices and available appointment times?")}`;
 const reviewsUrl = "https://www.google.com/search?q=N+Trends+Unisex+Hair+%26+Style+Salon+Saveetha+Nagar+reviews";
 const directionsUrl = "https://www.google.com/maps/search/?api=1&query=N+Trends+Unisex+Hair+%26+Style+Salon%2C+Saveetha+Nagar%2C+Chennai";
-const serviceWhatsApp = (category: string) => `https://wa.me/917071198198?text=${encodeURIComponent(`Hi N Trends! I’m interested in your ${category.toLowerCase()} services. Could you share more details and help me check availability?` )}`;
+const serviceWhatsApp = (category: string) => `https://wa.me/917071198198?text=${encodeURIComponent(`Hi N Trends! I’m interested in your ${category.toLowerCase()} services. Could you share the current prices and available appointment times?` )}`;
 
 const serviceCards = [
   { number: "01", category: "HAIR & GROOMING", title: <>Made to suit<br />your everyday.</>, description: "Haircuts and styling, shampoo and conditioning, colour, balayage, extensions, beard styling and trims, shaving and head shave.", detail: "Women’s · Men’s · Kids’ cuts" },
@@ -61,8 +61,8 @@ export default function Home() {
           <Reveal className="hero-copy">
             <p className="eyebrow">A SALON FOR EVERY STYLE</p>
             <h1 id="hero-title">Your style,<br /><em>your way.</em></h1>
-            <p className="hero-description">Haircuts, colour, grooming, skin care and occasion-ready beauty for women, men and kids in Saveetha Nagar.</p>
-            <div className="hero-actions"><motion.a whileTap={{ scale: .97 }} className="button button-primary" href={`tel:${phone}`}>Call to book <ArrowUpRight size={16} /></motion.a><a className="text-link" href="#services">Explore services <ArrowDown size={15} /></a></div>
+            <p className="hero-description">Professional cuts, colour, grooming and beauty care for women, men and kids—right here in Saveetha Nagar.</p>
+            <div className="hero-actions"><motion.a whileTap={{ scale: .97 }} className="button button-primary" href={whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} />Check prices &amp; availability</motion.a><a className="text-link" href="#services">Browse services <ArrowDown size={15} /></a></div>
             <a className="rating" href={reviewsUrl} target="_blank" rel="noopener noreferrer" aria-label="4.9 Google rating · 1,343 reviews. Read Google reviews"><span className="stars" aria-hidden="true">★★★★★</span><strong>4.9</strong><span>Google rating · 1,343 reviews</span><ArrowUpRight size={14} /></a>
           </Reveal>
           <motion.figure className="hero-image" initial={{ opacity: 0, scale: .985 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .7, ease: "easeOut" }}>
@@ -73,8 +73,8 @@ export default function Home() {
         </section>
 
         <section className="section-pad" id="services" aria-labelledby="services-title">
-          <Reveal className="section-head"><div><p className="eyebrow">SERVICES AT N TRENDS</p><h2 id="services-title">Hair, skin &amp; grooming<br /><em>for every occasion.</em></h2></div><p className="section-intro">Come in for a quick tidy-up or take time for a more complete look. Call or message us to check availability and current prices.</p></Reveal>
-          <div className="service-grid">{serviceCards.map((service, index) => <Reveal key={service.number} delay={index * .07}><article className={`service-card transition-colors duration-300 hover:bg-white${service.accent ? " accent" : ""}`}><span className="service-number">{service.number}<i>/</i>{service.category}</span><h3>{service.title}</h3><p>{service.description}</p><span className="service-detail">{service.detail}</span><a className="card-link" href={serviceWhatsApp(service.category)} target="_blank" rel="noopener noreferrer">Ask about these services <ArrowUpRight size={15} /></a></article></Reveal>)}</div>
+          <Reveal className="section-head"><div><p className="eyebrow">SERVICES AT N TRENDS</p><h2 id="services-title">Hair, skin &amp; grooming<br /><em>for every occasion.</em></h2></div><p className="section-intro">Find your service, then message us for its current price and an appointment time that works for you.</p></Reveal>
+          <div className="service-grid">{serviceCards.map((service, index) => <Reveal key={service.number} delay={index * .07}><article className={`service-card transition-colors duration-300 hover:bg-white${service.accent ? " accent" : ""}`}><span className="service-number">{service.number}<i>/</i>{service.category}</span><h3>{service.title}</h3><p>{service.description}</p><span className="service-detail">{service.detail}</span><a className="card-link" href={serviceWhatsApp(service.category)} target="_blank" rel="noopener noreferrer">Ask about {service.category.toLowerCase()} <ArrowUpRight size={15} /></a></article></Reveal>)}</div>
           <details className="full-menu"><summary><span>See specialist hair and scalp treatments</span><span aria-hidden="true">＋</span></summary><div className="full-menu-content"><div><h4>Hair and scalp care</h4><p>Anti-dandruff treatment · Express conditioning hair spa · Moroccanoil treatment · Hydrating treatment for dry hair · Repair treatment for damaged hair · Smoothing treatment for frizzy hair · Scalp treatment for oily or dry scalp · Weightless hydration for fine hair</p></div><div><h4>Head massage</h4><p>Almond Indulgence · Menthol Chiller · Olive Bliss · Pure Coconut Nourisher</p></div></div></details>
         </section>
 
