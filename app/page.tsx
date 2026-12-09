@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { motion, MotionConfig } from "motion/react";
 import { ArrowDown, ArrowUpRight, Menu, MessageCircle, Phone, X } from "lucide-react";
@@ -39,13 +39,38 @@ function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; 
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
   const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const closeOnOutsideTap = (event: PointerEvent) => {
+      if (!navRef.current?.contains(event.target as Node)) setMenuOpen(false);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) setMenuOpen(false);
+    };
+    const desktop = window.matchMedia("(min-width: 721px)");
+
+    document.addEventListener("pointerdown", closeOnOutsideTap);
+    document.addEventListener("keydown", closeOnEscape);
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsideTap);
+      document.removeEventListener("keydown", closeOnEscape);
+      desktop.removeEventListener("change", closeOnDesktop);
+    };
+  }, [menuOpen]);
 
   return (
     <MotionConfig reducedMotion="user">
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="salon-header">
-        <nav className="salon-nav" aria-label="Main navigation">
+        <nav ref={navRef} className="salon-nav" aria-label="Main navigation">
           <a className="brand" href="#home" aria-label="N Trends home"><span className="brand-logo"><Image src="/images/ntrends-wordmark.webp" alt="" width={112} height={56} /></span><span className="brand-copy"><small>UNISEX HAIR · SKIN · STYLE</small></span></a>
           <button className="menu-toggle" type="button" onClick={() => setMenuOpen((open) => !open)} aria-controls="site-navigation" aria-expanded={menuOpen} aria-label={menuOpen ? "Close navigation" : "Open navigation"}>{menuOpen ? <X size={21} /> : <Menu size={21} />}</button>
           {menuOpen && <div id="site-navigation" className="nav-links">
