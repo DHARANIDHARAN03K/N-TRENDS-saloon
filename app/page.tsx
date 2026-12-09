@@ -66,7 +66,7 @@ export default function Home() {
             <h1 id="hero-title">Your style,<br /><em>your way.</em></h1>
             <p className="hero-description">Haircuts, colour, grooming, skin care and occasion-ready beauty for women, men and kids in Saveetha Nagar.</p>
             <div className="hero-actions"><motion.a whileTap={{ scale: .97 }} className="button button-primary" href={`tel:${phone}`}>Call to book <ArrowUpRight size={16} /></motion.a><a className="text-link" href="#services">Explore services <ArrowDown size={15} /></a></div>
-            <a className="rating" href={reviewsUrl} target="_blank" rel="noopener noreferrer" aria-label="4.9 Google rating with 1,343 reviews. See N Trends reviews"><span className="stars" aria-hidden="true">★★★★★</span><strong>4.9</strong><span>Google rating · 1,343 reviews</span><ArrowUpRight size={14} /></a>
+            <a className="rating" href={reviewsUrl} target="_blank" rel="noopener noreferrer" aria-label="4.9 Google rating · 1,343 reviews. Read Google reviews"><span className="stars" aria-hidden="true">★★★★★</span><strong>4.9</strong><span>Google rating · 1,343 reviews</span><ArrowUpRight size={14} /></a>
           </Reveal>
           <motion.figure className="hero-image" initial={{ opacity: 0, scale: .985 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .7, ease: "easeOut" }}>
             <Image src="/images/salon-interior.webp" alt="Inside the N Trends unisex salon in Saveetha Nagar" fill sizes="(max-width: 720px) 100vw, 50vw" priority />
