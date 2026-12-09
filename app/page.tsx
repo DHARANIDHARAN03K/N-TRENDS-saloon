@@ -41,10 +41,39 @@ function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; 
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [headerVisible, setHeaderVisible] = useState(true);
   const [selectedService, setSelectedService] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
   const closeMenu = () => setMenuOpen(false);
   const bookingHref = selectedService ? whatsappForService(selectedService) : whatsapp;
+
+  useEffect(() => {
+    let lastScrollY = window.scrollY;
+    let frame = 0;
+
+    const updateHeaderOnScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const currentScrollY = Math.max(0, window.scrollY);
+        const scrollDelta = currentScrollY - lastScrollY;
+
+        if (currentScrollY < 80 || menuOpen) {
+          setHeaderVisible(true);
+        } else if (Math.abs(scrollDelta) > 7) {
+          setHeaderVisible(scrollDelta < 0);
+        }
+
+        lastScrollY = currentScrollY;
+      });
+    };
+
+    window.addEventListener("scroll", updateHeaderOnScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateHeaderOnScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -86,7 +115,7 @@ export default function Home() {
   return (
     <MotionConfig reducedMotion="user">
       <a className="skip-link" href="#main">Skip to content</a>
-      <header className="salon-header">
+      <header className="salon-header" data-hidden={!headerVisible}>
         <nav ref={navRef} className="salon-nav" aria-label="Main navigation">
           <a className="brand" href="#home" aria-label="N Trends home"><span className="brand-logo"><Image src="/images/ntrends-wordmark.webp" alt="" width={112} height={56} /></span><span className="brand-copy"><small>UNISEX HAIR · SKIN · STYLE</small></span></a>
           <button className="menu-toggle" type="button" onClick={() => setMenuOpen((open) => !open)} aria-controls="site-navigation" aria-expanded={menuOpen} aria-label={menuOpen ? "Close navigation" : "Open navigation"}>{menuOpen ? <X size={21} /> : <Menu size={21} />}</button>
