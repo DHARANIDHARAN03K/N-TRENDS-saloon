@@ -4,17 +4,26 @@ A responsive salon website for N Trends in Saveetha Nagar, Chennai.
 
 ## Run locally
 
-From this folder, start a static file server:
+Install dependencies and start the Next.js development server:
 
 ```powershell
-npx serve .
+npm install
+npm run dev
 ```
 
-Open the local URL printed in the terminal. Keep the server running while you view the site.
+Open [http://localhost:3000](http://localhost:3000). If port 3000 is already in use, Next.js will choose another available port and print it in the terminal.
+
+## Production build
+
+```powershell
+npm run build
+npm run start
+```
 
 ## Project files
 
-- `index.html` — the salon landing page
-- `css/ntrends.css` — site styling and responsive layouts
-- `js/site.js` — mobile navigation behavior
-- `images/` — salon photographs and site imagery
+- `app/page.tsx` — React salon landing page and WhatsApp booking links
+- `app/globals.css` — responsive design system and Tailwind CSS
+- `app/layout.tsx` — metadata and salon structured data
+- `public/images/` — optimized salon photographs and brand assets
+- `next.config.ts` — Next.js settings and redirects for legacy page URLs
