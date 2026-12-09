@@ -46,7 +46,7 @@ export default function Home() {
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="salon-header">
         <nav className="salon-nav" aria-label="Main navigation">
-          <a className="brand" href="#home" aria-label="N Trends home"><span className="brand-logo"><Image src="/images/ntrends-wordmark.webp" alt="" width={112} height={56} /></span></a>
+          <a className="brand" href="#home" aria-label="N Trends home"><span className="brand-logo"><Image src="/images/ntrends-wordmark.webp" alt="" width={112} height={56} /></span><span className="brand-copy"><small>UNISEX HAIR · SKIN · STYLE</small></span></a>
           <button className="menu-toggle" type="button" onClick={() => setMenuOpen((open) => !open)} aria-controls="site-navigation" aria-expanded={menuOpen} aria-label={menuOpen ? "Close navigation" : "Open navigation"}>{menuOpen ? <X size={21} /> : <Menu size={21} />}</button>
           <AnimatePresence>
             {(menuOpen || false) && <motion.div id="site-navigation" className="nav-links" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.22 }}>
