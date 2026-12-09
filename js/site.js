@@ -47,6 +47,14 @@ document.addEventListener('DOMContentLoaded', function () {
     setMenuOpen(false);
   });
 
+  window.addEventListener('pagehide', function () {
+    setMenuOpen(false);
+  });
+
+  window.addEventListener('pageshow', function () {
+    setMenuOpen(false);
+  });
+
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'hidden') setMenuOpen(false);
   });

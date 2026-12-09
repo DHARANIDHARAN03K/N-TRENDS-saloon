@@ -56,18 +56,26 @@ export default function Home() {
       if (document.visibilityState === "hidden") setMenuOpen(false);
     };
     const closeOnResize = () => setMenuOpen(false);
+    // Some mobile browsers restore a frozen tab from its saved DOM without
+    // replaying the resize/blur sequence. Always reset the transient menu on
+    // page lifecycle transitions as well.
+    const closeOnPageLifecycle = () => setMenuOpen(false);
 
     document.addEventListener("pointerdown", closeOnOutsideTap);
     document.addEventListener("keydown", closeOnEscape);
     document.addEventListener("visibilitychange", closeWhenPageIsHidden);
     window.addEventListener("blur", closeWhenWindowLosesFocus);
     window.addEventListener("resize", closeOnResize);
+    window.addEventListener("pagehide", closeOnPageLifecycle);
+    window.addEventListener("pageshow", closeOnPageLifecycle);
     return () => {
       document.removeEventListener("pointerdown", closeOnOutsideTap);
       document.removeEventListener("keydown", closeOnEscape);
       document.removeEventListener("visibilitychange", closeWhenPageIsHidden);
       window.removeEventListener("blur", closeWhenWindowLosesFocus);
       window.removeEventListener("resize", closeOnResize);
+      window.removeEventListener("pagehide", closeOnPageLifecycle);
+      window.removeEventListener("pageshow", closeOnPageLifecycle);
     };
   }, [menuOpen]);
 
@@ -78,10 +86,10 @@ export default function Home() {
         <nav ref={navRef} className="salon-nav" aria-label="Main navigation">
           <a className="brand" href="#home" aria-label="N Trends home"><span className="brand-logo"><Image src="/images/ntrends-wordmark.webp" alt="" width={112} height={56} /></span><span className="brand-copy"><small>UNISEX HAIR · SKIN · STYLE</small></span></a>
           <button className="menu-toggle" type="button" onClick={() => setMenuOpen((open) => !open)} aria-controls="site-navigation" aria-expanded={menuOpen} aria-label={menuOpen ? "Close navigation" : "Open navigation"}>{menuOpen ? <X size={21} /> : <Menu size={21} />}</button>
-          {menuOpen && <div id="site-navigation" className="nav-links">
+          <div id="site-navigation" className="nav-links" data-open={menuOpen} hidden={!menuOpen}>
               <a href="#services" onClick={closeMenu}>Services</a><a href="#salon" onClick={closeMenu}>The salon</a><a href="#reviews" onClick={closeMenu}>Reviews</a><a href="#visit" onClick={closeMenu}>Find us</a>
               <a className="nav-call" href={`tel:${phone}`} onClick={closeMenu}>Call to book <ArrowUpRight size={16} /></a>
-            </div>}
+            </div>
           <div id="site-navigation-desktop" className="nav-links nav-desktop"><a href="#services">Services</a><a href="#salon">The salon</a><a href="#reviews">Reviews</a><a href="#visit">Find us</a><a className="nav-call" href={`tel:${phone}`}>Call to book <ArrowUpRight size={16} /></a></div>
         </nav>
       </header>
