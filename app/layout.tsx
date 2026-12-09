@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "N Trends | Unisex Hair & Style Salon in Chennai",
   description:
     "Haircuts, colour, grooming, skin care and occasion-ready beauty at N Trends, Saveetha Nagar, Chennai. Call or WhatsApp to ask about services and availability.",
-  metadataBase: new URL("https://n-trends-saloon-i223.vercel.app"),
+  metadataBase: new URL("https://n-trends-saloon.vercel.app"),
   openGraph: {
     title: "N Trends | Unisex Hair & Style Salon",
     description: "Your style, your way. Visit N Trends in Saveetha Nagar, Chennai.",
