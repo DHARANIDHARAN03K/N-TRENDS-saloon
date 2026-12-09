@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, MotionConfig } from "motion/react";
+import { motion, MotionConfig } from "motion/react";
 import { ArrowDown, ArrowUpRight, Menu, MessageCircle, Phone, X } from "lucide-react";
 
 const phone = "+917071198198";
@@ -48,12 +48,10 @@ export default function Home() {
         <nav className="salon-nav" aria-label="Main navigation">
           <a className="brand" href="#home" aria-label="N Trends home"><span className="brand-logo"><Image src="/images/ntrends-wordmark.webp" alt="" width={112} height={56} /></span><span className="brand-copy"><small>UNISEX HAIR · SKIN · STYLE</small></span></a>
           <button className="menu-toggle" type="button" onClick={() => setMenuOpen((open) => !open)} aria-controls="site-navigation" aria-expanded={menuOpen} aria-label={menuOpen ? "Close navigation" : "Open navigation"}>{menuOpen ? <X size={21} /> : <Menu size={21} />}</button>
-          <AnimatePresence>
-            {(menuOpen || false) && <motion.div id="site-navigation" className="nav-links" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.22 }}>
+          {menuOpen && <div id="site-navigation" className="nav-links">
               <a href="#services" onClick={closeMenu}>Services</a><a href="#salon" onClick={closeMenu}>The salon</a><a href="#reviews" onClick={closeMenu}>Reviews</a><a href="#visit" onClick={closeMenu}>Find us</a>
               <a className="nav-call" href={`tel:${phone}`} onClick={closeMenu}>Call to book <ArrowUpRight size={16} /></a>
-            </motion.div>}
-          </AnimatePresence>
+            </div>}
           <div id="site-navigation-desktop" className="nav-links nav-desktop"><a href="#services">Services</a><a href="#salon">The salon</a><a href="#reviews">Reviews</a><a href="#visit">Find us</a><a className="nav-call" href={`tel:${phone}`}>Call to book <ArrowUpRight size={16} /></a></div>
         </nav>
       </header>
